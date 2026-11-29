@@ -11,11 +11,11 @@ import {
 
 const TRACK_ITEMS = [
   'PortaD Open Source @ Vishmuka',
+  'AI Agents & Automations',
+  'WhatsApp & Telegram Chatbots',
   'Published Research · AGENTI',
   'Full-Stack · React & FastAPI',
   'Three.js · Framer Motion',
-  'Agentic AI Systems',
-  'Datavalley × APSCHE',
 ];
 
 export const VelocityMarquee: React.FC = () => {

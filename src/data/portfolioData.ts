@@ -48,9 +48,8 @@ export interface CertificateItem {
 export const PROFILE = {
   name: 'Sathwik Tumma',
   shortName: 'S.T',
-  age: 23,
   role: 'Software Engineer',
-  headlineRole: 'Software Engineer & AI Builder',
+  headlineRole: 'Software Engineer & AI Automation Builder',
   company: 'Vishmuka',
   companyUrl: 'https://vishmuka.in/',
   openSourceProject: 'PortaD',
@@ -59,9 +58,10 @@ export const PROFILE = {
   email: 'tummasathwik@gmail.com',
   phone: '+91 9392440310',
   github: 'https://github.com/sathwiktumma18',
-  linkedin: 'https://www.linkedin.com/in/sathwik-t-a7ba9727b/',
+  linkedin: 'https://www.linkedin.com/in/sathwik-tumma-a7ba9727b/',
+  instagram: 'https://www.instagram.com/sathwik.thalapathi?bqrl=OGozc2FnYWdiZzdh',
   graduation: 'B.Tech CSE · April 2026 Graduate (CGPA 7.5)',
-  bio: `23-year-old Software Engineer at Vishmuka and 2026 CSE graduate building the open-source PortaD ecosystem. I design and ship end-to-end systems — from Agentic AI pipelines and published research to Three.js interfaces and production full-stack applications.`,
+  bio: `2026 Computer Science graduate and Software Engineer contributing to the open-source PortaD ecosystem at Vishmuka. Open to full-time fresher engineering roles, freelance builds, and OSS collaborations — crafting AI agent applications, WhatsApp & Telegram chatbots, smart automations, and scalable full-stack software.`,
   stats: [
     { label: 'Live Deployed Apps', value: '08+' },
     { label: 'Industry Internships', value: '05' },
@@ -76,7 +76,7 @@ export const PORTRAIT_CARDS: PortraitCardItem[] = [
     src: '/images/sathwik-golden.jpg',
     alt: 'Sathwik Tumma in the Himalayas during golden hour',
     location: 'Kedarnath · Golden Hour',
-    caption: 'Software Engineer @ Vishmuka · 23',
+    caption: 'Software Engineer · Open to Full-Time & OSS',
     objectPosition: 'center 25%',
   },
   {
@@ -84,7 +84,7 @@ export const PORTRAIT_CARDS: PortraitCardItem[] = [
     src: '/images/sathwik-remote.jpg',
     alt: 'Sathwik Tumma in mountain valley wearing tan pullover',
     location: 'Find Remote Places',
-    caption: 'Builder · Full-Stack & Agentic AI',
+    caption: 'AI Agents, Chatbots & Automations',
     objectPosition: 'center 20%',
   },
   {
@@ -100,7 +100,7 @@ export const PORTRAIT_CARDS: PortraitCardItem[] = [
     src: '/images/sathwik-sky.jpg',
     alt: 'Sathwik Tumma under deep blue alpine sky',
     location: 'Open Horizons',
-    caption: 'Available for ambitious collaborations',
+    caption: 'Available for Full-Time, Freelance & OSS',
     objectPosition: 'center 18%',
   },
 ];
@@ -112,7 +112,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'PortaD',
     subtitle: 'Open-Source Local-First SaaS Data Portability @ Vishmuka',
     category: 'Open Source',
-    badge: 'Current Role · Vishmuka',
+    badge: 'Current OSS Work · Vishmuka',
     year: '2026',
     architectureNote: 'Local-First Core -> Schema Adapters -> Next.js Portability Dashboard',
     description:
@@ -137,7 +137,7 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     architectureNote: 'Voice / Text Query -> Multi-Agent LLM Router -> PDF Advisory Export',
     description:
-      'Final-year flagship multi-agent AI platform delivering real-time crop advisory, voice I/O in regional languages, and automated PDF diagnostics — published in the Journal of Computer and Electrical Sciences.',
+      'Final-year flagship multi-agent AI application delivering real-time crop advisory, voice I/O in regional languages, and automated PDF diagnostics — published in the Journal of Computer and Electrical Sciences.',
     highlights: [
       'Published in Journal of Computer and Electrical Sciences',
       'Multi-agent AI orchestration with Web Speech API voice I/O',
@@ -253,18 +253,18 @@ export const PROJECTS: ProjectItem[] = [
     id: 'freelance-suite',
     number: '08',
     title: 'Freelance Client Builds',
-    subtitle: '32 Dental Care · V-Creations · EstateIQ · Custom Student Systems',
+    subtitle: '32 Dental Care · V-Creations · EstateIQ · Custom Automations & Bots',
     category: 'Freelance',
     year: '2024–26',
-    architectureNote: 'Client Discovery -> Custom UI/UX -> PostgreSQL/Node Production Launch',
+    architectureNote: 'Client Discovery -> Custom UI / Bot Workflows -> Production Cloud Launch',
     description:
-      'Production websites and custom full-stack applications delivered directly for real clients — including dental clinic booking, creative album studio branding, real estate portals, and custom engineering builds.',
+      'Production websites, WhatsApp/Telegram bot automations, and custom full-stack applications delivered directly for real clients — including dental clinic booking, creative album studio branding, real estate portals, and custom engineering builds.',
     highlights: [
       '32 Dental Care clinic web presence & appointment UX',
       'V-Creations portfolio for professional album designer',
-      'EstateIQ (React + Node + PostgreSQL) & Pizza Store E-Commerce',
+      'EstateIQ (React + Node + PostgreSQL), Pizza Store & custom AI bots',
     ],
-    stack: ['React.js', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'Client Delivery'],
+    stack: ['React.js', 'Node.js', 'PostgreSQL', 'WhatsApp / Telegram Bots', 'Tailwind CSS'],
     githubUrl: 'https://github.com/sathwiktumma18/32DentalCare',
     accent: '#C9896B',
   },
@@ -276,7 +276,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: 'Vishmuka',
     companyUrl: 'https://vishmuka.in/',
     period: 'Current',
-    type: 'Full-Time · Offer Accepted',
+    type: 'Full-Time · Open to New Opportunities',
     isCurrent: true,
     summary:
       'Engineering production software and contributing to PortaD, Vishmuka’s open-source local-first SaaS data portability platform.',
@@ -291,7 +291,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: 'Dec 2025 – Mar 2026',
     type: '6-Month Final Year Internship',
     summary:
-      'Completed intensive final-year internship specializing in Agentic AI workflows, multi-agent orchestration, and prompt engineering.',
+      'Completed intensive final-year internship specializing in AI agent applications, multi-agent orchestration, and prompt engineering.',
     bullets: [
       'Designed autonomous multi-agent pipelines for real-world advisory systems.',
       'Certified by Datavalley & APSCHE (Credential ID: DV-1e5bb6bf).',
@@ -322,15 +322,15 @@ export const EXPERIENCES: ExperienceItem[] = [
     ],
   },
   {
-    role: 'Freelance Full-Stack Developer',
-    company: 'Independent · V-Creations, 32 Dental Care & Custom Projects',
+    role: 'Freelance Software, Bot & Automation Developer',
+    company: 'Independent · V-Creations, 32 Dental Care & Custom Systems',
     period: 'Ongoing',
     type: 'Freelance',
     summary:
-      'Delivering custom production websites for local businesses and tailored full-stack software builds for college students.',
+      'Delivering custom websites, AI workflow automations, WhatsApp & Telegram chatbots, and full-stack software builds for clients and engineering students.',
     bullets: [
       'Shipped 32 Dental Care, V-Creations studio site, EstateIQ, and e-commerce builds.',
-      'Owned full lifecycle from client discovery and UI design to cloud deployment.',
+      'Designed automated WhatsApp & Telegram chatbots and webhook-driven AI workflows.',
     ],
   },
   {
@@ -384,8 +384,21 @@ export const EDUCATION = [
 
 export const SKILLS = [
   {
+    group: 'AI, Chatbots & Automations',
+    summary: 'AI agent applications, WhatsApp & Telegram chatbots, workflow automation, and ML models.',
+    items: [
+      'AI Agents & Applications',
+      'AI Automations',
+      'WhatsApp Chatbots',
+      'Telegram Chatbots',
+      'Prompt Engineering',
+      'TensorFlow / Keras',
+      'OpenCV',
+    ],
+  },
+  {
     group: 'Languages',
-    summary: 'Core typed & scripting foundations across web and ML runtimes.',
+    summary: 'Core typed & scripting foundations across web, bots, and ML runtimes.',
     items: ['TypeScript', 'JavaScript (ES6+)', 'Python', 'SQL', 'Java', 'HTML5 / CSS3'],
   },
   {
@@ -395,18 +408,13 @@ export const SKILLS = [
   },
   {
     group: 'Backend & Data',
-    summary: 'High-throughput Python/Node APIs, migrations, and relational schemas.',
-    items: ['FastAPI', 'Node.js / Express', 'Flask', 'PostgreSQL', 'Supabase', 'MySQL', 'REST APIs'],
+    summary: 'High-throughput Python/Node APIs, bot webhooks, migrations, and relational schemas.',
+    items: ['FastAPI', 'Node.js / Express', 'Flask', 'Webhooks & REST APIs', 'PostgreSQL', 'Supabase', 'MySQL'],
   },
   {
-    group: 'AI, ML & BI',
-    summary: 'Autonomous multi-agent systems, computer vision, and BI storytelling.',
-    items: ['Agentic AI Systems', 'Prompt Engineering', 'TensorFlow / Keras', 'OpenCV', 'Power BI', 'Excel Analytics'],
-  },
-  {
-    group: 'Cloud, Security & DevOps',
-    summary: 'Production deployment pipelines, cloud certification, and AppSec VAPT.',
-    items: ['Oracle Cloud (OCI)', 'AWS Architecture', 'Vercel & Render', 'Docker', 'VAPT / AppSec', 'Git / GitHub'],
+    group: 'Cloud, Security & BI',
+    summary: 'Production deployment pipelines, analytics dashboards, and AppSec VAPT.',
+    items: ['Oracle Cloud (OCI)', 'AWS Architecture', 'Power BI', 'Vercel & Render', 'Docker', 'VAPT / AppSec'],
   },
 ];
 

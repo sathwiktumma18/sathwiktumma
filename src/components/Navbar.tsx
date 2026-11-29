@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Github, Linkedin, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Github, Instagram, Linkedin, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 const NAV_ITEMS = [
@@ -141,12 +141,12 @@ export const Navbar: React.FC = () => {
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#F4EFE6]/15 bg-[#13110F] py-3 text-xs font-medium text-[#F4EFE6]"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#F4EFE6]/15 bg-[#13110F] py-3 text-xs font-medium text-[#F4EFE6]"
                 >
                   <Github className="h-4 w-4" />
                   <span>GitHub</span>
@@ -155,10 +155,19 @@ export const Navbar: React.FC = () => {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#F4EFE6]/15 bg-[#13110F] py-3 text-xs font-medium text-[#F4EFE6]"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#F4EFE6]/15 bg-[#13110F] py-3 text-xs font-medium text-[#F4EFE6]"
                 >
                   <Linkedin className="h-4 w-4" />
                   <span>LinkedIn</span>
+                </a>
+                <a
+                  href={PROFILE.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#F4EFE6]/15 bg-[#13110F] py-3 text-xs font-medium text-[#F4EFE6]"
+                >
+                  <Instagram className="h-4 w-4" />
+                  <span>Instagram</span>
                 </a>
               </div>
               <p className="text-center font-mono text-[11px] text-[#ABA398]">

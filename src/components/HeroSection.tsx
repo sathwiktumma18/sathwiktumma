@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowDownRight, ChevronLeft, ChevronRight, ExternalLink, Github, Linkedin } from 'lucide-react';
+import { ArrowDownRight, ChevronLeft, ChevronRight, ExternalLink, Github, Instagram, Linkedin } from 'lucide-react';
 import { PORTRAIT_CARDS, PROFILE } from '../data/portfolioData';
 
 export const HeroSection: React.FC = () => {
@@ -27,7 +27,7 @@ export const HeroSection: React.FC = () => {
           >
             <span className="h-2 w-2 shrink-0 rounded-full bg-[#E86F2C]" />
             <span className="text-xs leading-snug text-[#ABA398]">
-              Software Engineer at{' '}
+              Open to Full-Time, Freelance &amp; OSS · Software Engineer at{' '}
               <a
                 href={PROFILE.companyUrl}
                 target="_blank"
@@ -36,7 +36,7 @@ export const HeroSection: React.FC = () => {
               >
                 Vishmuka
               </a>{' '}
-              · Building{' '}
+              (
               <a
                 href={PROFILE.openSourceUrl}
                 target="_blank"
@@ -44,8 +44,8 @@ export const HeroSection: React.FC = () => {
                 className="font-semibold text-[#7FA3B8] underline decoration-[#7FA3B8]/50 underline-offset-4 hover:text-[#F4EFE6]"
               >
                 PortaD
-              </a>{' '}
-              Open Source
+              </a>
+              )
             </span>
           </motion.div>
 
@@ -70,7 +70,7 @@ export const HeroSection: React.FC = () => {
                 transition={{ duration: 0.75, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
                 className="font-display text-[clamp(1.25rem,4.5vw,2.1rem)] font-medium tracking-[-0.02em] text-[#ABA398]"
               >
-                Full-stack architect, Agentic AI builder &amp; OSS contributor.
+                Full-stack software, AI agents &amp; automation builder.
               </motion.p>
             </div>
           </div>
@@ -121,6 +121,17 @@ export const HeroSection: React.FC = () => {
             >
               <Linkedin className="h-4 w-4" />
               <span>LinkedIn</span>
+            </a>
+
+            <a
+              href={PROFILE.instagram}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="INSTA"
+              className="atelier-pill inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-medium text-[#F4EFE6] transition-colors hover:border-[#E86F2C]/60 hover:text-[#E86F2C] sm:px-5 sm:py-3.5"
+            >
+              <Instagram className="h-4 w-4" />
+              <span>Instagram</span>
             </a>
           </motion.div>
 

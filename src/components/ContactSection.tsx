@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUp, Check, Copy, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { ArrowUp, Check, Copy, Github, Instagram, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { GlassTiltCard } from './GlassTiltCard';
 
@@ -51,7 +51,7 @@ export const ContactSection: React.FC = () => {
               </div>
 
               <p className="max-w-lg text-sm leading-relaxed text-[#ABA398] sm:text-base">
-                Available for impactful Full-Stack, AI/ML &amp; Software Engineering collaborations, open-source initiatives, and select production client systems.
+                Open to full-time fresher Software / AI Engineering roles, open-source collaborations, and freelance builds including AI automations, WhatsApp &amp; Telegram chatbots, and full-stack web apps.
               </p>
 
               <div className="space-y-3 pt-1">
@@ -120,6 +120,15 @@ export const ContactSection: React.FC = () => {
                   <Linkedin className="h-4 w-4" />
                   <span>LinkedIn</span>
                 </a>
+                <a
+                  href={PROFILE.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="atelier-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium text-[#F4EFE6] transition-colors hover:border-[#E86F2C] hover:text-[#E86F2C]"
+                >
+                  <Instagram className="h-4 w-4" />
+                  <span>Instagram</span>
+                </a>
               </div>
             </div>
 
@@ -134,7 +143,7 @@ export const ContactSection: React.FC = () => {
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Rohan Sharma"
+                  placeholder="Enter your name"
                   className="w-full rounded-2xl border border-[#F4EFE6]/15 bg-[#0A0908]/70 px-4 py-3.5 text-sm text-[#F4EFE6] placeholder-[#706960] outline-none transition-colors focus:border-[#E86F2C]"
                 />
               </div>
@@ -148,7 +157,7 @@ export const ContactSection: React.FC = () => {
                   required
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="rohan@company.com"
+                  placeholder="Enter your email ID"
                   className="w-full rounded-2xl border border-[#F4EFE6]/15 bg-[#0A0908]/70 px-4 py-3.5 text-sm text-[#F4EFE6] placeholder-[#706960] outline-none transition-colors focus:border-[#E86F2C]"
                 />
               </div>
@@ -162,7 +171,7 @@ export const ContactSection: React.FC = () => {
                   required
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder="Tell me about your role, product idea, or collaboration..."
+                  placeholder="Tell me about your role, automation, chatbot, or software idea..."
                   className="w-full resize-none rounded-2xl border border-[#F4EFE6]/15 bg-[#0A0908]/70 px-4 py-3.5 text-sm text-[#F4EFE6] placeholder-[#706960] outline-none transition-colors focus:border-[#E86F2C]"
                 />
               </div>

@@ -41,7 +41,7 @@ export const AboutAndSkills: React.FC = () => {
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A0908]/85 to-transparent" />
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-[#F4EFE6]/15 bg-[#0A0908]/75 px-3.5 py-2.5 backdrop-blur-md">
                     <span className="text-xs font-medium text-[#F4EFE6]">
-                      23 · Vijayawada / Remote
+                      Vijayawada, IN · Remote
                     </span>
                     <span className="font-mono text-[11px] text-[#E86F2C]">
                       Tel · Eng · Hin
@@ -96,7 +96,7 @@ export const AboutAndSkills: React.FC = () => {
                 <span className="font-semibold text-[#F4EFE6]">PortaD</span> portability ecosystem.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-[#ABA398] sm:text-base">
-                I like owning the full arc of a product — Three.js spatial interfaces and responsive React systems up front, FastAPI/Node services and relational schemas underneath, and real client launches for dental clinics, design studios, and custom software builds. Alongside core engineering, I evaluate frontier AI models at Outlier.ai at 99%+ accuracy.
+                I build the complete stack — interactive Three.js &amp; React interfaces up front, FastAPI/Node services and relational databases underneath, plus AI automations, WhatsApp &amp; Telegram chatbots, and production freelance launches for clinics and design studios. Alongside engineering, I evaluate frontier AI models at Outlier.ai at 99%+ accuracy and am actively open to full-time fresher software roles, freelance builds, and OSS collaborations.
               </p>
             </div>
 
