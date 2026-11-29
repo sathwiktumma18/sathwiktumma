@@ -4,19 +4,20 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Syne"', 'sans-serif'],
-        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
-        obsidian: '#050507',
-        surface: '#0B0B10',
-        volt: '#C8FF00',
-        ice: '#38BDF8',
-      },
-      animation: {
-        'spin-slow': 'spin 18s linear infinite',
-        'pulse-glow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        obsidian: '#0A0908',
+        surface: '#13110F',
+        elevated: '#1B1815',
+        bone: '#F4EFE6',
+        stone: '#ABA398',
+        copper: '#E86F2C',
+        amber: '#F59E0B',
+        glacier: '#7FA3B8',
       },
     },
   },

@@ -8,12 +8,11 @@ export const CustomCursor: React.FC = () => {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  const springConfig = { damping: 26, stiffness: 320, mass: 0.5 };
+  const springConfig = { damping: 28, stiffness: 360, mass: 0.45 };
   const x = useSpring(mouseX, springConfig);
   const y = useSpring(mouseY, springConfig);
 
   useEffect(() => {
-    // Only enable on fine-pointer desktop devices
     if (window.matchMedia('(pointer: coarse)').matches) return;
 
     const moveCursor = (e: MouseEvent) => {
@@ -48,16 +47,16 @@ export const CustomCursor: React.FC = () => {
     >
       <motion.div
         animate={{
-          width: cursorText ? 'auto' : 16,
-          height: cursorText ? 32 : 16,
+          width: cursorText ? 'auto' : 14,
+          height: cursorText ? 30 : 14,
           paddingLeft: cursorText ? 14 : 0,
           paddingRight: cursorText ? 14 : 0,
         }}
-        transition={{ type: 'spring', stiffness: 400, damping: 28 }}
-        className={`flex items-center justify-center rounded-full font-mono text-[11px] font-semibold tracking-wider uppercase transition-colors ${
+        transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+        className={`flex items-center justify-center rounded-full font-mono text-[10px] font-semibold tracking-wider uppercase transition-colors ${
           cursorText
-            ? 'bg-[#C8FF00] text-[#050507] shadow-[0_0_24px_rgba(200,255,0,0.45)]'
-            : 'border border-[#C8FF00]/70 bg-[#C8FF00]/15 backdrop-blur-sm'
+            ? 'bg-[#E86F2C] text-[#0A0908] shadow-[0_10px_28px_rgba(232,111,44,0.38)]'
+            : 'border border-[#E86F2C]/80 bg-[#E86F2C]/15 backdrop-blur-sm'
         }`}
       >
         {cursorText}

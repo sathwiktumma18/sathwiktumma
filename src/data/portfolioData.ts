@@ -1,3 +1,12 @@
+export interface PortraitCardItem {
+  id: string;
+  src: string;
+  alt: string;
+  location: string;
+  caption: string;
+  objectPosition?: string;
+}
+
 export interface ProjectItem {
   id: string;
   number: string;
@@ -11,6 +20,8 @@ export interface ProjectItem {
   githubUrl: string;
   accent: string;
   badge?: string;
+  year: string;
+  architectureNote: string;
 }
 
 export interface ExperienceItem {
@@ -37,8 +48,9 @@ export interface CertificateItem {
 export const PROFILE = {
   name: 'Sathwik Tumma',
   shortName: 'S.T',
+  age: 23,
   role: 'Software Engineer',
-  headlineRole: 'Software Engineer & AI Architect',
+  headlineRole: 'Software Engineer & AI Builder',
   company: 'Vishmuka',
   companyUrl: 'https://vishmuka.in/',
   openSourceProject: 'PortaD',
@@ -49,14 +61,49 @@ export const PROFILE = {
   github: 'https://github.com/sathwiktumma18',
   linkedin: 'https://www.linkedin.com/in/sathwik-t-a7ba9727b/',
   graduation: 'B.Tech CSE · April 2026 Graduate (CGPA 7.5)',
-  bio: `2026 Computer Science graduate and Software Engineer at Vishmuka, building the open-source PortaD ecosystem. My work bridges Agentic AI systems, high-craft 3D/React interfaces, and production full-stack architectures — backed by peer-reviewed published AI research, 5+ industry internships, and real client deliveries.`,
+  bio: `23-year-old Software Engineer at Vishmuka and 2026 CSE graduate building the open-source PortaD ecosystem. I design and ship end-to-end systems — from Agentic AI pipelines and published research to Three.js interfaces and production full-stack applications.`,
   stats: [
     { label: 'Live Deployed Apps', value: '08+' },
     { label: 'Industry Internships', value: '05' },
     { label: 'Published Research', value: '01' },
-    { label: 'Verified Credentials', value: '10+' },
+    { label: 'Verified Credentials', value: '11' },
   ],
 };
+
+export const PORTRAIT_CARDS: PortraitCardItem[] = [
+  {
+    id: 'golden-hour',
+    src: '/images/sathwik-golden.jpg',
+    alt: 'Sathwik Tumma in the Himalayas during golden hour',
+    location: 'Kedarnath · Golden Hour',
+    caption: 'Software Engineer @ Vishmuka · 23',
+    objectPosition: 'center 25%',
+  },
+  {
+    id: 'remote-places',
+    src: '/images/sathwik-remote.jpg',
+    alt: 'Sathwik Tumma in mountain valley wearing tan pullover',
+    location: 'Find Remote Places',
+    caption: 'Builder · Full-Stack & Agentic AI',
+    objectPosition: 'center 20%',
+  },
+  {
+    id: 'himalaya-peaks',
+    src: '/images/sathwik-peaks.jpg',
+    alt: 'Sathwik Tumma in front of snow-capped Himalayan peaks',
+    location: 'High Altitude · 2026',
+    caption: 'Published AI Researcher & OSS Contributor',
+    objectPosition: 'center 20%',
+  },
+  {
+    id: 'alpine-sky',
+    src: '/images/sathwik-sky.jpg',
+    alt: 'Sathwik Tumma under deep blue alpine sky',
+    location: 'Open Horizons',
+    caption: 'Available for ambitious collaborations',
+    objectPosition: 'center 18%',
+  },
+];
 
 export const PROJECTS: ProjectItem[] = [
   {
@@ -66,6 +113,8 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Open-Source Local-First SaaS Data Portability @ Vishmuka',
     category: 'Open Source',
     badge: 'Current Role · Vishmuka',
+    year: '2026',
+    architectureNote: 'Local-First Core -> Schema Adapters -> Next.js Portability Dashboard',
     description:
       'Contributing as a Software Engineer at Vishmuka to build PortaD — an open-source, local-first platform and Next.js dashboard for moving data cleanly between SaaS workspaces with strict schema adapters.',
     highlights: [
@@ -76,7 +125,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Next.js', 'TypeScript', 'React', 'Open Source', 'SaaS Adapters'],
     liveUrl: 'https://portad.vishmuka.in',
     githubUrl: 'https://github.com/sathwiktumma18/portad-dashboard',
-    accent: '#C8FF00',
+    accent: '#E86F2C',
   },
   {
     id: 'agriwise',
@@ -85,6 +134,8 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Published Peer-Reviewed Multi-Agent Farm Advisory System',
     category: 'AI & Agents',
     badge: 'Published Research Paper',
+    year: '2026',
+    architectureNote: 'Voice / Text Query -> Multi-Agent LLM Router -> PDF Advisory Export',
     description:
       'Final-year flagship multi-agent AI platform delivering real-time crop advisory, voice I/O in regional languages, and automated PDF diagnostics — published in the Journal of Computer and Electrical Sciences.',
     highlights: [
@@ -95,7 +146,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['React 18', 'TypeScript', 'FastAPI', 'Multi-Agent AI', 'Supabase'],
     liveUrl: 'https://agriwise-ai.vercel.app',
     githubUrl: 'https://github.com/sathwiktumma18/agriwise-ai',
-    accent: '#38BDF8',
+    accent: '#7FA3B8',
   },
   {
     id: 'careerpilot',
@@ -103,7 +154,9 @@ export const PROJECTS: ProjectItem[] = [
     title: 'CareerPilot AI',
     subtitle: 'Full-Stack AI Career Intelligence & Resume SaaS',
     category: 'Full-Stack',
-    badge: 'Full-Stack SSR + FastAPI',
+    badge: 'TanStack Start + FastAPI',
+    year: '2026',
+    architectureNote: 'SSR Client (TanStack Start) -> JWT FastAPI -> PyMuPDF + SQLAlchemy',
     description:
       'End-to-end SaaS career platform featuring AI resume analysis, ATS scoring, mock interviews, job matching, recruiter messaging, and personalized learning roadmaps.',
     highlights: [
@@ -114,7 +167,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['TanStack Start', 'FastAPI', 'Python', 'TypeScript', 'PostgreSQL/SQLite'],
     liveUrl: 'https://careerpilot-ai-1-fuyb.onrender.com',
     githubUrl: 'https://github.com/sathwiktumma18/careerpilot-ai',
-    accent: '#A855F7',
+    accent: '#D99B52',
   },
   {
     id: 'neural-insights',
@@ -122,6 +175,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Neural Insights',
     subtitle: 'Explainable AI Business Intelligence & Forecasting Suite',
     category: 'AI & Agents',
+    year: '2025',
+    architectureNote: 'Telemetry Ingestion -> Anomaly Engine -> 13 Interactive Recharts Views',
     description:
       'Multi-vertical analytics cockpit with ML anomaly detection, predictive forecasting charts, and explainable AI insight panels built across 13+ modular views.',
     highlights: [
@@ -132,7 +187,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['React', 'TypeScript', 'Recharts', 'Supabase', 'Framer Motion'],
     liveUrl: 'https://neural-insights-two.vercel.app',
     githubUrl: 'https://github.com/sathwiktumma18/neural-insights',
-    accent: '#22D3EE',
+    accent: '#82B3A6',
   },
   {
     id: 'e-farm',
@@ -140,6 +195,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'E-Farm Marketplace',
     subtitle: 'Direct-to-Consumer Farm Commerce & Order Platform',
     category: 'Full-Stack',
+    year: '2026',
+    architectureNote: 'Regional Catalog -> Dynamic Product Routes -> Persistent Cart & Checkout',
     description:
       'Direct farmer-to-buyer e-commerce marketplace featuring dynamic product detail pages, persistent cart, COD/UPI checkout, and role-based farmer/admin dashboards.',
     highlights: [
@@ -150,7 +207,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['React 18', 'TypeScript', 'Vite', 'Supabase', 'shadcn/ui'],
     liveUrl: 'https://e-farm-one.vercel.app',
     githubUrl: 'https://github.com/sathwiktumma18/e-farm',
-    accent: '#4ADE80',
+    accent: '#7CA96E',
   },
   {
     id: 'emotion-music',
@@ -158,6 +215,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'MoodTunes AI',
     subtitle: 'CNN Facial Emotion Recognition & Music Recommender',
     category: 'AI & Agents',
+    year: '2025',
+    architectureNote: 'Browser Camera -> OpenCV Haar Cascade -> 7-Class CNN -> Regional Track Engine',
     description:
       'Real-time computer vision system using a 7-class CNN model and OpenCV Haar cascades to detect facial emotion from browser camera input and recommend Telugu & multilingual tracks.',
     highlights: [
@@ -168,7 +227,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Python', 'TensorFlow', 'Keras', 'OpenCV Headless', 'Streamlit'],
     liveUrl: 'https://emotion-music-recommendation-system.onrender.com',
     githubUrl: 'https://github.com/sathwiktumma18/emotion-music-recommendation-system',
-    accent: '#F472B6',
+    accent: '#D97B73',
   },
   {
     id: 'crypto-predictor',
@@ -176,6 +235,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Crypto Price Predictor',
     subtitle: 'LSTM Deep Learning Market Forecasting Dashboard',
     category: 'AI & Agents',
+    year: '2025',
+    architectureNote: 'Yahoo Finance Stream -> TensorFlow LSTM Model -> Multi-Coin INR Projection',
     description:
       'Flask & TensorFlow LSTM forecasting web application streaming live Yahoo Finance market data to project multi-asset INR cryptocurrency trends.',
     highlights: [
@@ -186,7 +247,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Python', 'Flask', 'TensorFlow', 'LSTM', 'Chart.js'],
     liveUrl: 'https://crypto-price-predictor-t6y1.onrender.com',
     githubUrl: 'https://github.com/sathwiktumma18/crypto-price-predictor',
-    accent: '#FBBF24',
+    accent: '#E2A64B',
   },
   {
     id: 'freelance-suite',
@@ -194,6 +255,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Freelance Client Builds',
     subtitle: '32 Dental Care · V-Creations · EstateIQ · Custom Student Systems',
     category: 'Freelance',
+    year: '2024–26',
+    architectureNote: 'Client Discovery -> Custom UI/UX -> PostgreSQL/Node Production Launch',
     description:
       'Production websites and custom full-stack applications delivered directly for real clients — including dental clinic booking, creative album studio branding, real estate portals, and custom engineering builds.',
     highlights: [
@@ -203,7 +266,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ['React.js', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'Client Delivery'],
     githubUrl: 'https://github.com/sathwiktumma18/32DentalCare',
-    accent: '#FB923C',
+    accent: '#C9896B',
   },
 ];
 
@@ -302,7 +365,8 @@ export const EDUCATION = [
     institution: 'Andhra Loyola Institute of Engineering and Technology (ALIET), JNTU Kakinada',
     period: '2023 – Apr 2026 (Graduated)',
     score: 'CGPA: 7.5 / 10',
-    highlight: 'Published final-year Agentic AI research paper in Journal of Computer and Electrical Sciences.',
+    highlight:
+      'Published final-year Agentic AI research paper in Journal of Computer and Electrical Sciences.',
   },
   {
     degree: 'Diploma — Computer Engineering',
@@ -321,22 +385,27 @@ export const EDUCATION = [
 export const SKILLS = [
   {
     group: 'Languages',
+    summary: 'Core typed & scripting foundations across web and ML runtimes.',
     items: ['TypeScript', 'JavaScript (ES6+)', 'Python', 'SQL', 'Java', 'HTML5 / CSS3'],
   },
   {
     group: 'Frontend & 3D',
+    summary: 'Interactive WebGL scenes, fluid motion choreography, and SSR apps.',
     items: ['React 18 / Next.js', 'Three.js / R3F', 'Framer Motion', 'Tailwind CSS', 'shadcn/ui', 'TanStack Start'],
   },
   {
     group: 'Backend & Data',
+    summary: 'High-throughput Python/Node APIs, migrations, and relational schemas.',
     items: ['FastAPI', 'Node.js / Express', 'Flask', 'PostgreSQL', 'Supabase', 'MySQL', 'REST APIs'],
   },
   {
     group: 'AI, ML & BI',
+    summary: 'Autonomous multi-agent systems, computer vision, and BI storytelling.',
     items: ['Agentic AI Systems', 'Prompt Engineering', 'TensorFlow / Keras', 'OpenCV', 'Power BI', 'Excel Analytics'],
   },
   {
     group: 'Cloud, Security & DevOps',
+    summary: 'Production deployment pipelines, cloud certification, and AppSec VAPT.',
     items: ['Oracle Cloud (OCI)', 'AWS Architecture', 'Vercel & Render', 'Docker', 'VAPT / AppSec', 'Git / GitHub'],
   },
 ];

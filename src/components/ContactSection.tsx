@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { ArrowUp, Check, Copy, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { GlassTiltCard } from './GlassTiltCard';
 
@@ -26,51 +26,52 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="relative z-10 px-4 pb-20 pt-24 sm:px-8 lg:px-12">
+    <section id="contact" className="relative z-10 overflow-x-hidden px-4 pb-16 pt-20 sm:px-8 sm:pt-28 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        <div className="liquid-glass overflow-hidden rounded-[2rem] p-6 sm:p-10 lg:p-14">
+        <div className="atelier-glass overflow-hidden rounded-[2rem] p-5 sm:p-10 lg:p-14">
           <div className="grid items-center gap-10 lg:grid-cols-12">
-            {/* Left Info + Portrait */}
+            {/* Left Info + Real Portrait */}
             <div className="space-y-6 lg:col-span-6">
-              <div className="flex items-center gap-5">
+              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
                 <GlassTiltCard className="h-24 w-24 shrink-0 rounded-2xl p-1 sm:h-28 sm:w-28">
                   <img
-                    src="/images/contact-portrait.jpg"
-                    alt="Sathwik Tumma"
-                    className="h-full w-full rounded-xl object-cover"
+                    src="/images/sathwik-peaks.jpg"
+                    alt="Sathwik Tumma in front of mountain peaks"
+                    className="editorial-photo h-full w-full rounded-xl object-cover object-top"
                   />
                 </GlassTiltCard>
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#C8FF00]">
-                    05 / Let&apos;s Collaborate
-                  </p>
-                  <h2 className="mt-1 font-display text-3xl font-extrabold text-white sm:text-5xl">
-                    SAY HELLO.
+                  <h2 className="font-display text-3xl font-bold text-[#F4EFE6] sm:text-5xl">
+                    Let&apos;s <span className="font-serif italic font-normal text-[#E86F2C]">Build.</span>
                   </h2>
+                  <p className="mt-1 text-xs font-medium text-[#ABA398] sm:text-sm">
+                    Open to full-time roles, OSS &amp; freelance builds
+                  </p>
                 </div>
               </div>
 
-              <p className="max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-base">
-                Open to impactful Full-Stack, AI/ML &amp; Software Engineering opportunities,
-                open-source collaborations, and select freelance builds. Let&apos;s ship something
-                remarkable.
+              <p className="max-w-lg text-sm leading-relaxed text-[#ABA398] sm:text-base">
+                Available for impactful Full-Stack, AI/ML &amp; Software Engineering collaborations, open-source initiatives, and select production client systems.
               </p>
 
-              <div className="space-y-3 pt-2">
+              <div className="space-y-3 pt-1">
                 <button
                   type="button"
                   onClick={() => copyText(PROFILE.email, 'email')}
                   data-cursor="COPY"
-                  className="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-left transition-colors hover:border-[#C8FF00]/50"
+                  className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#F4EFE6]/10 bg-[#0A0908]/60 px-4 py-3.5 text-left transition-colors hover:border-[#E86F2C]/50"
                 >
-                  <span className="flex items-center gap-3 text-sm text-zinc-200">
-                    <Mail className="h-4 w-4 text-[#C8FF00]" />
-                    <span>{PROFILE.email}</span>
+                  <span className="flex min-w-0 items-center gap-3 text-sm text-[#F4EFE6]">
+                    <Mail className="h-4 w-4 shrink-0 text-[#E86F2C]" />
+                    <span className="truncate">{PROFILE.email}</span>
                   </span>
                   {copied === 'email' ? (
-                    <Check className="h-4 w-4 text-[#C8FF00]" />
+                    <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-[#E86F2C]">
+                      <Check className="h-3.5 w-3.5" />
+                      Copied
+                    </span>
                   ) : (
-                    <Copy className="h-4 w-4 text-zinc-500" />
+                    <Copy className="h-4 w-4 shrink-0 text-[#706960]" />
                   )}
                 </button>
 
@@ -78,31 +79,34 @@ export const ContactSection: React.FC = () => {
                   type="button"
                   onClick={() => copyText(PROFILE.phone, 'phone')}
                   data-cursor="COPY"
-                  className="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-left transition-colors hover:border-[#C8FF00]/50"
+                  className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#F4EFE6]/10 bg-[#0A0908]/60 px-4 py-3.5 text-left transition-colors hover:border-[#E86F2C]/50"
                 >
-                  <span className="flex items-center gap-3 text-sm text-zinc-200">
-                    <Phone className="h-4 w-4 text-[#C8FF00]" />
+                  <span className="flex items-center gap-3 font-mono text-sm tabular-nums text-[#F4EFE6]">
+                    <Phone className="h-4 w-4 shrink-0 text-[#E86F2C]" />
                     <span>{PROFILE.phone}</span>
                   </span>
                   {copied === 'phone' ? (
-                    <Check className="h-4 w-4 text-[#C8FF00]" />
+                    <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-[#E86F2C]">
+                      <Check className="h-3.5 w-3.5" />
+                      Copied
+                    </span>
                   ) : (
-                    <Copy className="h-4 w-4 text-zinc-500" />
+                    <Copy className="h-4 w-4 shrink-0 text-[#706960]" />
                   )}
                 </button>
 
-                <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-sm text-zinc-300">
-                  <MapPin className="h-4 w-4 text-sky-400" />
+                <div className="flex items-center gap-3 rounded-2xl border border-[#F4EFE6]/10 bg-[#0A0908]/60 px-4 py-3.5 text-sm text-[#ABA398]">
+                  <MapPin className="h-4 w-4 shrink-0 text-[#7FA3B8]" />
                   <span>{PROFILE.location}</span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs text-white hover:text-[#C8FF00]"
+                  className="atelier-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium text-[#F4EFE6] transition-colors hover:border-[#E86F2C] hover:text-[#E86F2C]"
                 >
                   <Github className="h-4 w-4" />
                   <span>GitHub</span>
@@ -111,7 +115,7 @@ export const ContactSection: React.FC = () => {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs text-white hover:text-[#38BDF8]"
+                  className="atelier-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium text-[#F4EFE6] transition-colors hover:border-[#7FA3B8] hover:text-[#7FA3B8]"
                 >
                   <Linkedin className="h-4 w-4" />
                   <span>LinkedIn</span>
@@ -119,10 +123,10 @@ export const ContactSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Contact Form */}
+            {/* Right Contact Composer */}
             <form onSubmit={handleSubmit} className="space-y-4 lg:col-span-6">
               <div>
-                <label className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-zinc-400">
+                <label className="mb-1.5 block text-xs font-medium text-[#ABA398]">
                   Your Name
                 </label>
                 <input
@@ -130,13 +134,13 @@ export const ContactSection: React.FC = () => {
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Jane Doe"
-                  className="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-[#C8FF00]"
+                  placeholder="Rohan Sharma"
+                  className="w-full rounded-2xl border border-[#F4EFE6]/15 bg-[#0A0908]/70 px-4 py-3.5 text-sm text-[#F4EFE6] placeholder-[#706960] outline-none transition-colors focus:border-[#E86F2C]"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-zinc-400">
+                <label className="mb-1.5 block text-xs font-medium text-[#ABA398]">
                   Your Email
                 </label>
                 <input
@@ -144,13 +148,13 @@ export const ContactSection: React.FC = () => {
                   required
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="jane@company.com"
-                  className="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-[#C8FF00]"
+                  placeholder="rohan@company.com"
+                  className="w-full rounded-2xl border border-[#F4EFE6]/15 bg-[#0A0908]/70 px-4 py-3.5 text-sm text-[#F4EFE6] placeholder-[#706960] outline-none transition-colors focus:border-[#E86F2C]"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-zinc-400">
+                <label className="mb-1.5 block text-xs font-medium text-[#ABA398]">
                   Message
                 </label>
                 <textarea
@@ -158,15 +162,15 @@ export const ContactSection: React.FC = () => {
                   required
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder="Tell me about your role, project, or collaboration idea..."
-                  className="w-full resize-none rounded-2xl border border-white/15 bg-black/40 px-4 py-3.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-[#C8FF00]"
+                  placeholder="Tell me about your role, product idea, or collaboration..."
+                  className="w-full resize-none rounded-2xl border border-[#F4EFE6]/15 bg-[#0A0908]/70 px-4 py-3.5 text-sm text-[#F4EFE6] placeholder-[#706960] outline-none transition-colors focus:border-[#E86F2C]"
                 />
               </div>
 
               <button
                 type="submit"
                 data-cursor="SEND"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#C8FF00] px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider text-[#050507] transition-transform hover:scale-[1.01]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#E86F2C] px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[#0A0908] transition-transform hover:bg-[#F59E0B] active:scale-[0.99]"
               >
                 <Send className="h-4 w-4" />
                 <span>{sent ? 'Opening Mail Client...' : 'Send Message'}</span>
@@ -175,10 +179,27 @@ export const ContactSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Minimal Editorial Footer */}
-        <footer className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 font-mono text-xs text-zinc-500 sm:flex-row">
-          <span>© 2026 SATHWIK TUMMA · SOFTWARE ENGINEER @ VISHMUKA</span>
-          <span>REACT · THREE.JS · LIQUID GLASS</span>
+        {/* Closing Architectural Finale */}
+        <footer className="mt-14 border-t border-[#F4EFE6]/10 pt-8">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="space-y-1">
+              <p className="font-display text-xl font-bold tracking-tight text-[#F4EFE6]">
+                Sathwik <span className="font-serif italic font-normal text-[#E86F2C]">Tumma</span>
+              </p>
+              <p className="font-mono text-xs text-[#706960]">
+                © 2026 · Software Engineer at Vishmuka · Vijayawada
+              </p>
+            </div>
+
+            <a
+              href="#top"
+              data-cursor="TOP"
+              className="inline-flex items-center gap-2 rounded-full border border-[#F4EFE6]/15 bg-[#13110F] px-4 py-2 text-xs font-medium text-[#F4EFE6] transition-colors hover:border-[#E86F2C] hover:text-[#E86F2C]"
+            >
+              <span>Back to Top</span>
+              <ArrowUp className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </footer>
       </div>
     </section>

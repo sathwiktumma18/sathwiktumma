@@ -1,114 +1,199 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { BookOpen, Cpu, Terminal } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { BookOpen, ExternalLink, Layers } from 'lucide-react';
 import { SKILLS } from '../data/portfolioData';
 import { GlassTiltCard } from './GlassTiltCard';
 
 export const AboutAndSkills: React.FC = () => {
+  const [selectedSkillGroup, setSelectedSkillGroup] = useState<string>(SKILLS[0].group);
+  const [showAllMatrix, setShowAllMatrix] = useState<boolean>(false);
+
+  const activeGroup = SKILLS.find((s) => s.group === selectedSkillGroup) || SKILLS[0];
+
   return (
-    <section id="about" className="relative z-10 px-4 py-24 sm:px-8 lg:px-12">
+    <section id="about" className="relative z-10 overflow-x-hidden px-4 py-20 sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12">
-          <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#C8FF00]">
-            02 / Craft, Research &amp; Arsenal
-          </p>
-          <h2 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
-            ENGINEERING <span className="text-outline">DEPTH</span>
+        <div className="mb-12 space-y-3">
+          <h2 className="font-display text-4xl font-bold tracking-tight text-[#F4EFE6] sm:text-6xl">
+            Craft &amp; <span className="font-serif italic font-normal text-[#E86F2C]">Research</span>
           </h2>
+          <p className="max-w-xl text-sm text-[#ABA398] sm:text-base">
+            From published multi-agent AI research to open-source TypeScript architecture and client deliveries.
+          </p>
         </div>
 
-        <div className="grid items-start gap-8 lg:grid-cols-12">
-          {/* Left: Portrait + Published Research Highlight */}
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column: Clip-Path Revealed Real Photo + Published Paper */}
           <div className="space-y-6 lg:col-span-5">
-            <GlassTiltCard cursorLabel="ABOUT" className="p-3">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-[#09090D]">
-                <img
-                  src="/images/about-portrait.jpg"
-                  alt="Sathwik Tumma Thinking"
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
-            </GlassTiltCard>
-
-            {/* Peer-Reviewed Research Card */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ clipPath: 'inset(14% 0% 14% 0%)', opacity: 0.4 }}
+              whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <GlassTiltCard cursorLabel="REMOTE" className="p-2.5">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.35rem] bg-[#13110F]">
+                  <img
+                    src="/images/sathwik-remote.jpg"
+                    alt="Sathwik Tumma outdoors wearing tan pullover"
+                    className="editorial-photo h-full w-full object-cover object-top"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A0908]/85 to-transparent" />
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-[#F4EFE6]/15 bg-[#0A0908]/75 px-3.5 py-2.5 backdrop-blur-md">
+                    <span className="text-xs font-medium text-[#F4EFE6]">
+                      23 · Vijayawada / Remote
+                    </span>
+                    <span className="font-mono text-[11px] text-[#E86F2C]">
+                      Tel · Eng · Hin
+                    </span>
+                  </div>
+                </div>
+              </GlassTiltCard>
+            </motion.div>
+
+            {/* Peer-Reviewed Research Spotlight */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="liquid-glass rounded-3xl p-6"
+              className="atelier-glass rounded-3xl p-6"
             >
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
-                <BookOpen className="h-4 w-4" />
-                <span>Peer-Reviewed Publication</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 font-mono text-xs text-[#7FA3B8]">
+                  <BookOpen className="h-4 w-4" />
+                  <span>Peer-Reviewed Publication</span>
+                </span>
+                <a
+                  href="https://agriwise-ai.vercel.app"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#E86F2C] hover:underline"
+                >
+                  <span>Live App</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
               </div>
-              <h3 className="mt-2 font-display text-xl font-bold text-white">
+
+              <h3 className="mt-3 font-display text-xl font-bold text-[#F4EFE6]">
                 AGENTI — Multi-Agent AI Farm Advisory System
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                Published research paper in the{' '}
-                <span className="font-medium text-white">
+              <p className="mt-2 text-sm leading-relaxed text-[#ABA398]">
+                Published in the{' '}
+                <span className="font-medium text-[#F4EFE6]">
                   Journal of Computer and Electrical Sciences
                 </span>
-                , combining multi-agent LLM reasoning, multilingual Web Speech voice I/O, and live
-                production deployment.
+                . Orchestrates specialized LLM agents with regional Web Speech voice input and automated multilingual PDF diagnostics.
               </p>
             </motion.div>
           </div>
 
-          {/* Right: Bio + Bento Skills Grid */}
+          {/* Right Column: Narrative + Interactive Stack Explorer */}
           <div className="space-y-6 lg:col-span-7">
-            <div className="liquid-glass rounded-3xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#C8FF00]">
-                <Terminal className="h-4 w-4" />
-                <span>Who I Am</span>
-              </div>
-              <p className="mt-4 text-base leading-relaxed text-zinc-200 sm:text-lg">
-                I&apos;m a <span className="font-semibold text-white">2026 B.Tech CSE graduate</span>{' '}
-                and <span className="font-semibold text-[#C8FF00]">Software Engineer at Vishmuka</span>,
-                contributing to the open-source{' '}
-                <span className="font-semibold text-white">PortaD</span> project. I believe in{' '}
-                <em>wide coding</em> — owning the entire stack from 3D WebGL interfaces and React
-                architectures to FastAPI/Node backends, PostgreSQL schemas, and Agentic AI pipelines.
+            <div className="atelier-glass rounded-3xl p-6 sm:p-8">
+              <p className="text-base leading-relaxed text-[#F4EFE6] sm:text-lg">
+                I graduated in Computer Science &amp; Engineering (April 2026) and currently work as a{' '}
+                <span className="font-semibold text-[#E86F2C]">Software Engineer at Vishmuka</span>, contributing to the open-source{' '}
+                <span className="font-semibold text-[#F4EFE6]">PortaD</span> portability ecosystem.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-zinc-400">
-                Beyond full-time engineering, I evaluate frontier AI models at Outlier.ai (99%+
-                accuracy across English &amp; Hindi tasks), ship custom production websites for real
-                clients (32 Dental Care, V-Creations), and mentor/build custom software projects.
-                Fluent in Telugu, English, and Hindi.
+              <p className="mt-4 text-sm leading-relaxed text-[#ABA398] sm:text-base">
+                I like owning the full arc of a product — Three.js spatial interfaces and responsive React systems up front, FastAPI/Node services and relational schemas underneath, and real client launches for dental clinics, design studios, and custom software builds. Alongside core engineering, I evaluate frontier AI models at Outlier.ai at 99%+ accuracy.
               </p>
             </div>
 
-            {/* Bento Skills */}
-            <div className="grid gap-4 sm:grid-cols-2">
-              {SKILLS.map((group, idx) => (
-                <motion.div
-                  key={group.group}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.06 }}
-                  className={`liquid-glass rounded-3xl p-5 ${
-                    idx === SKILLS.length - 1 ? 'sm:col-span-2' : ''
-                  }`}
+            {/* Interactive Stack Explorer */}
+            <div className="atelier-glass rounded-3xl p-6 sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F4EFE6]/10 pb-4">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#F4EFE6]">
+                  <Layers className="h-4 w-4 text-[#E86F2C]" />
+                  <span>Technical Arsenal</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowAllMatrix((prev) => !prev)}
+                  className="rounded-full border border-[#F4EFE6]/15 px-3 py-1 text-xs font-medium text-[#ABA398] transition-colors hover:border-[#E86F2C] hover:text-[#F4EFE6]"
                 >
-                  <div className="mb-3 flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#C8FF00]">
-                      {group.group}
-                    </span>
-                    <Cpu className="h-3.5 w-3.5 text-zinc-500" />
+                  {showAllMatrix ? 'Interactive View' : 'View Full Matrix'}
+                </button>
+              </div>
+
+              {!showAllMatrix ? (
+                <div className="mt-5 space-y-6">
+                  {/* Tab Switcher */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {SKILLS.map((group) => {
+                      const active = group.group === selectedSkillGroup;
+                      return (
+                        <button
+                          key={group.group}
+                          type="button"
+                          onClick={() => setSelectedSkillGroup(group.group)}
+                          className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                            active ? 'text-[#0A0908]' : 'bg-[#1B1815] text-[#ABA398] hover:text-[#F4EFE6]'
+                          }`}
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId="skill-tab-pill"
+                              transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                              className="absolute inset-0 rounded-full bg-[#F4EFE6]"
+                            />
+                          )}
+                          <span className="relative z-10">{group.group}</span>
+                        </button>
+                      );
+                    })}
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {group.items.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-zinc-200 transition-colors hover:border-[#C8FF00]/50 hover:text-[#C8FF00]"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
+
+                  {/* Active Stack Details */}
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeGroup.group}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.22 }}
+                      className="space-y-4 rounded-2xl border border-[#F4EFE6]/10 bg-[#0A0908]/60 p-5"
+                    >
+                      <p className="text-sm text-[#ABA398]">{activeGroup.summary}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {activeGroup.items.map((item) => (
+                          <span
+                            key={item}
+                            className="rounded-full border border-[#F4EFE6]/15 bg-[#1B1815] px-3.5 py-1.5 font-mono text-xs text-[#F4EFE6]"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              ) : (
+                <div className="mt-5 divide-y divide-[#F4EFE6]/10">
+                  {SKILLS.map((group) => (
+                    <div key={group.group} className="py-4 first:pt-0 last:pb-0">
+                      <div className="mb-2.5 flex items-baseline justify-between gap-2">
+                        <h4 className="font-display text-sm font-semibold text-[#E86F2C]">
+                          {group.group}
+                        </h4>
+                        <span className="hidden text-xs text-[#706960] sm:inline">
+                          {group.items.length} tools
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {group.items.map((item) => (
+                          <span
+                            key={item}
+                            className="rounded-full border border-[#F4EFE6]/10 bg-[#1B1815] px-3 py-1 font-mono text-xs text-[#F4EFE6]/90"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

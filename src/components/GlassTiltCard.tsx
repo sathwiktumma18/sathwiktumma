@@ -14,7 +14,7 @@ export const GlassTiltCard: React.FC<GlassTiltCardProps> = ({
   className = '',
   onClick,
   cursorLabel,
-  glowColor = 'rgba(200, 255, 0, 0.14)',
+  glowColor = 'rgba(232, 111, 44, 0.14)',
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [spotlight, setSpotlight] = useState({ x: 50, y: 50, opacity: 0 });
@@ -22,17 +22,17 @@ export const GlassTiltCard: React.FC<GlassTiltCardProps> = ({
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), {
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5.5, -5.5]), {
     stiffness: 260,
-    damping: 22,
+    damping: 24,
   });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-7, 7]), {
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-5.5, 5.5]), {
     stiffness: 260,
-    damping: 22,
+    damping: 24,
   });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (window.matchMedia('(pointer: coarse)').matches || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
@@ -59,14 +59,13 @@ export const GlassTiltCard: React.FC<GlassTiltCardProps> = ({
         rotateY,
         transformStyle: 'preserve-3d',
       }}
-      className={`liquid-glass relative overflow-hidden rounded-3xl transition-shadow duration-300 ${className}`}
+      className={`atelier-glass relative overflow-hidden rounded-3xl transition-shadow duration-300 ${className}`}
     >
-      {/* Dynamic iPhone-glass specular spotlight */}
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: spotlight.opacity,
-          background: `radial-gradient(420px circle at ${spotlight.x}% ${spotlight.y}%, ${glowColor}, transparent 70%)`,
+          background: `radial-gradient(380px circle at ${spotlight.x}% ${spotlight.y}%, ${glowColor}, transparent 70%)`,
         }}
       />
       <div className="relative z-10 h-full">{children}</div>
