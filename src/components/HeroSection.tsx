@@ -2,8 +2,13 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowDownRight, ChevronLeft, ChevronRight, ExternalLink, Github, Instagram, Linkedin } from 'lucide-react';
 import { PORTRAIT_CARDS, PROFILE } from '../data/portfolioData';
+import { ResumeActionButtons } from './ResumeControls';
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onOpenResume: () => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const cycleNext = () => setActiveIndex((prev) => (prev + 1) % PORTRAIT_CARDS.length);
@@ -133,6 +138,8 @@ export const HeroSection: React.FC = () => {
               <Instagram className="h-4 w-4" />
               <span>Instagram</span>
             </a>
+
+            <ResumeActionButtons onView={onOpenResume} />
           </motion.div>
 
           {/* Hairline Architectural Telemetry Bar */}

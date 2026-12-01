@@ -10,9 +10,12 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { AboutAndSkills } from './components/AboutAndSkills';
 import { JourneyAndCredentials } from './components/JourneyAndCredentials';
 import { ContactSection } from './components/ContactSection';
+import { ResumeModal } from './components/ResumeControls';
 
 export function App() {
   const [preloaderDone, setPreloaderDone] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 240,
@@ -32,16 +35,18 @@ export function App() {
 
       <Scene3D />
       <CustomCursor />
-      <Navbar />
+      <Navbar onOpenResume={() => setResumeOpen(true)} />
 
       <main className="relative z-10">
-        <HeroSection />
+        <HeroSection onOpenResume={() => setResumeOpen(true)} />
         <VelocityMarquee />
         <ProjectsSection />
         <AboutAndSkills />
         <JourneyAndCredentials />
-        <ContactSection />
+        <ContactSection onOpenResume={() => setResumeOpen(true)} />
       </main>
+
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 }

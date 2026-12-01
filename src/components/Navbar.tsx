@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Github, Instagram, Linkedin, Menu, X } from 'lucide-react';
+import { ArrowUpRight, FileText, Github, Instagram, Linkedin, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { ResumeActionButtons } from './ResumeControls';
 
 const NAV_ITEMS = [
   { label: 'Work', href: '#work' },
@@ -11,7 +12,11 @@ const NAV_ITEMS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenResume: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const [activeId, setActiveId] = useState<string>('top');
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -92,6 +97,18 @@ export const Navbar: React.FC = () => {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2">
+            <motion.button
+              type="button"
+              onClick={onOpenResume}
+              data-cursor="RESUME"
+              whileHover={{ y: -1, scale: 1.03 }}
+              whileTap={{ scale: 0.95 }}
+              className="hidden items-center gap-1.5 rounded-full border border-[#F4EFE6]/15 bg-[#1B1815] px-3.5 py-2 text-xs font-medium text-[#F4EFE6] transition-colors hover:border-[#E86F2C] hover:text-[#E86F2C] sm:inline-flex"
+            >
+              <FileText className="h-3.5 w-3.5 text-[#E86F2C]" />
+              <span>Resume</span>
+            </motion.button>
+
             <a
               href="#contact"
               data-cursor="SAY HI"
@@ -141,6 +158,16 @@ export const Navbar: React.FC = () => {
             </div>
 
             <div className="space-y-4">
+              <div className="flex justify-center">
+                <ResumeActionButtons
+                  compact
+                  onView={() => {
+                    setMobileOpen(false);
+                    onOpenResume();
+                  }}
+                />
+              </div>
+
               <div className="flex items-center gap-2.5">
                 <a
                   href={PROFILE.github}

@@ -2,8 +2,13 @@ import React, { useState } from 'react';
 import { ArrowUp, Check, Copy, Github, Instagram, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { GlassTiltCard } from './GlassTiltCard';
+import { ResumeActionButtons } from './ResumeControls';
 
-export const ContactSection: React.FC = () => {
+interface ContactSectionProps {
+  onOpenResume: () => void;
+}
+
+export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) => {
   const [copied, setCopied] = useState<'email' | 'phone' | null>(null);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sent, setSent] = useState(false);
@@ -129,6 +134,10 @@ export const ContactSection: React.FC = () => {
                   <Instagram className="h-4 w-4" />
                   <span>Instagram</span>
                 </a>
+              </div>
+
+              <div className="pt-1">
+                <ResumeActionButtons compact onView={onOpenResume} />
               </div>
             </div>
 
